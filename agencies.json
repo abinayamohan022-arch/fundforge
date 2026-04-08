@@ -1,0 +1,101 @@
+{
+  "agencies": [
+    {
+      "id": "nsf",
+      "name": "National Science Foundation (NSF)",
+      "logo": "🔬",
+      "description": "NSF funds research and education in science and engineering.",
+      "budget": "$9.9 Billion/year",
+      "focus_areas": ["STEM Education", "Basic Research", "Innovation", "Diversity & Inclusion"],
+      "priorities": [
+        "Fundamental and basic research with broad scientific impact",
+        "Interdisciplinary collaboration across STEM fields",
+        "Broadening participation of underrepresented groups",
+        "Integration of research and education",
+        "International collaboration and global perspective"
+      ],
+      "keywords": ["innovation", "discovery", "transformative", "fundamental", "interdisciplinary", "broadening participation", "open science"],
+      "proposal_emphasis": {
+        "intellectual_merit": "Emphasize novelty, scientific rigor, and theoretical contributions",
+        "broader_impacts": "Highlight education integration, diversity initiatives, and societal benefits",
+        "methodology": "Detail experimental design, data management, and reproducibility"
+      },
+      "sections_required": ["Project Summary", "Project Description", "Broader Impacts", "Intellectual Merit", "References Cited", "Budget Justification", "Data Management Plan"],
+      "tone": "academic",
+      "max_pages": 15,
+      "color": "#4f6ef7"
+    },
+    {
+      "id": "nih",
+      "name": "National Institutes of Health (NIH)",
+      "logo": "🧬",
+      "description": "NIH is the primary federal agency for biomedical and public health research.",
+      "budget": "$47.5 Billion/year",
+      "focus_areas": ["Biomedical Research", "Public Health", "Disease Prevention", "Clinical Trials"],
+      "priorities": [
+        "Improving human health outcomes and reducing disease burden",
+        "Translating basic research into clinical applications",
+        "Rigorous experimental design and statistical analysis",
+        "Health equity and disparities research"
+      ],
+      "keywords": ["health outcomes", "clinical", "biomedical", "translational", "patient", "prevention", "health equity"],
+      "proposal_emphasis": {
+        "significance": "Clearly articulate the health problem and how research addresses a critical gap",
+        "innovation": "Explain novel concepts, methods, or approaches",
+        "approach": "Provide detailed methodology with alternative strategies for potential obstacles"
+      },
+      "sections_required": ["Specific Aims", "Research Strategy", "Innovation", "Approach", "Timeline", "Human Subjects", "Budget"],
+      "tone": "clinical",
+      "max_pages": 12,
+      "color": "#22c55e"
+    },
+    {
+      "id": "doe",
+      "name": "Department of Energy (DOE)",
+      "logo": "⚡",
+      "description": "DOE supports energy research, national security, and environmental cleanup.",
+      "budget": "$38.1 Billion/year",
+      "focus_areas": ["Clean Energy", "Nuclear Science", "Climate Solutions", "Grid Modernization"],
+      "priorities": [
+        "Accelerating clean energy technology development and deployment",
+        "Reducing greenhouse gas emissions and combating climate change",
+        "Strengthening energy security and grid resilience",
+        "Environmental justice and community engagement"
+      ],
+      "keywords": ["clean energy", "decarbonization", "renewable", "efficiency", "grid", "climate", "net-zero", "sustainability"],
+      "proposal_emphasis": {
+        "technical_merit": "Demonstrate technical feasibility with data-backed approach",
+        "impact": "Quantify energy savings, emissions reductions, and economic benefits",
+        "commercialization": "Include pathway to market and technology readiness level"
+      },
+      "sections_required": ["Executive Summary", "Technical Approach", "Impact Statement", "Commercialization Plan", "Budget Narrative", "Team Qualifications"],
+      "tone": "technical",
+      "max_pages": 20,
+      "color": "#f59e0b"
+    },
+    {
+      "id": "epa",
+      "name": "Environmental Protection Agency (EPA)",
+      "logo": "🌿",
+      "description": "EPA funds research to protect human health and the environment.",
+      "budget": "$9.2 Billion/year",
+      "focus_areas": ["Climate Resilience", "Environmental Justice", "Clean Air & Water", "Toxicology"],
+      "priorities": [
+        "Advancing environmental justice in historically overburdened communities",
+        "Climate change adaptation and resilience",
+        "Clean air, water, and soil protection",
+        "Community-based participatory research"
+      ],
+      "keywords": ["environmental justice", "community", "pollution", "clean", "resilience", "health disparities", "ecosystem", "sustainability"],
+      "proposal_emphasis": {
+        "community_engagement": "Demonstrate authentic partnership with affected communities",
+        "environmental_impact": "Quantify environmental and public health benefits",
+        "justice_equity": "Center environmental justice principles throughout proposal"
+      },
+      "sections_required": ["Community Need Statement", "Technical Approach", "Community Engagement Plan", "Evaluation Framework", "Sustainability Plan", "Budget"],
+      "tone": "community-focused",
+      "max_pages": 18,
+      "color": "#10b981"
+    }
+  ]
+}

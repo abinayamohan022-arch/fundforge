@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grant Genius | AI-Powered Proposal Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="app-background"></div>
+    
+    <header class="glass-header">
+        <div class="logo-container">
+            <span class="logo-icon">🚀</span>
+            <h1>Grant <span>Genius</span></h1>
+        </div>
+        <nav>
+            <button id="btn-new-proposal" class="nav-btn primary-btn">New Proposal</button>
+            <button id="btn-about" class="nav-btn">About</button>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- Dashboard / Landing State -->
+        <section id="view-dashboard" class="view active-view fade-in">
+            <div class="hero">
+                <h2>Win More Grants with AI-Aligned Proposals</h2>
+                <p>Select your funding agency, provide your project details, and let Grant Genius generate a perfectly structured proposal aligned with agency priorities.</p>
+                <div class="hero-actions">
+                    <button id="btn-start-wizard" class="action-btn glow-btn">Start Generation</button>
+                </div>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card glass-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Priority Alignment</h3>
+                    <p>Automatically maps your project goals to specific agency strategic priorities for maximum impact.</p>
+                </div>
+                <div class="feature-card glass-card">
+                    <div class="feature-icon">📝</div>
+                    <h3>Structure & Tone</h3>
+                    <p>Adapts the proposal format and writing style to perfectly match the expectations of your chosen funder.</p>
+                </div>
+                <div class="feature-card glass-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Scoring Insights</h3>
+                    <p>Get real-time feedback on how well your provided details align with target funding keywords.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Generation Wizard -->
+        <section id="view-wizard" class="view">
+            <div class="wizard-header">
+                <h2>Create Proposal</h2>
+                <div class="stepper">
+                    <div class="step active" data-step="1">1. Agency</div>
+                    <div class="step-connector"></div>
+                    <div class="step" data-step="2">2. Core Info</div>
+                    <div class="step-connector"></div>
+                    <div class="step" data-step="3">3. Details</div>
+                </div>
+            </div>
+
+            <div class="wizard-content glass-card">
+                <form id="proposal-form">
+                    <!-- Step 1: Agency Selection -->
+                    <div class="form-step active-step" id="step-1">
+                        <h3>Select Funding Agency</h3>
+                        <p class="step-desc">Choose the target agency for this proposal.</p>
+                        
+                        <div id="agency-grid" class="agency-grid">
+                            <!-- Populated by JS -->
+                            <div class="loading-spinner"></div>
+                        </div>
+                        <input type="hidden" name="agency_id" id="agency_id" required>
+                    </div>
+
+                    <!-- Step 2: Core Info -->
+                    <div class="form-step" id="step-2">
+                        <h3>Core Information</h3>
+                        <p class="step-desc">Provide the fundamental details of your proposal.</p>
+                        
+                        <div class="form-group grid-2">
+                            <div class="input-field">
+                                <label for="project_title">Project Title*</label>
+                                <input type="text" id="project_title" name="project_title" required placeholder="e.g., Advanced AI for Climate Resilience">
+                            </div>
+                            <div class="input-field">
+                                <label for="research_area">Research Area/Topic*</label>
+                                <input type="text" id="research_area" name="research_area" required placeholder="e.g., Climate Science, Machine Learning">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group grid-2">
+                            <div class="input-field">
+                                <label for="pi_name">Principal Investigator*</label>
+                                <input type="text" id="pi_name" name="pi_name" required placeholder="Dr. Jane Doe">
+                            </div>
+                            <div class="input-field">
+                                <label for="organization">Organization*</label>
+                                <input type="text" id="organization" name="organization" required placeholder="University of Advanced Studies">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group grid-2">
+                            <div class="input-field">
+                                <label for="budget_total">Total Budget ($)*</label>
+                                <input type="number" id="budget_total" name="budget_total" required placeholder="500000">
+                            </div>
+                            <div class="input-field">
+                                <label for="duration">Duration (Months)*</label>
+                                <input type="number" id="duration" name="duration" required placeholder="36">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <div class="input-field">
+                                <label for="collaborators">Collaborators / Partners (Optional)</label>
+                                <input type="text" id="collaborators" name="collaborators" placeholder="Comma separated list of institutions or key personnel">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Details -->
+                    <div class="form-step" id="step-3">
+                        <h3>Project Details</h3>
+                        <p class="step-desc">Describe your project. The more detail you provide, the better the final proposal will be.</p>
+                        
+                        <div class="form-group">
+                            <div class="input-field">
+                                <label for="project_description">Brief Project Description*</label>
+                                <textarea id="project_description" name="project_description" rows="3" required placeholder="What are you trying to do? What is the overarching goal?"></textarea>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <div class="input-field">
+                                <label for="problem_statement">Problem Statement*</label>
+                                <textarea id="problem_statement" name="problem_statement" rows="3" required placeholder="What specific problem does this address in the field?"></textarea>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <div class="input-field">
+                                <label for="objectives">Specific Objectives*</label>
+                                <textarea id="objectives" name="objectives" rows="3" required placeholder="List 3-4 specific aims or objectives."></textarea>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group grid-2">
+                            <div class="input-field">
+                                <label for="methodology">Methodology/Approach*</label>
+                                <textarea id="methodology" name="methodology" rows="3" required placeholder="Briefly describe how you will execute this project."></textarea>
+                            </div>
+                            <div class="input-field">
+                                <label for="expected_impact">Expected Impact*</label>
+                                <textarea id="expected_impact" name="expected_impact" rows="3" required placeholder="What will be the outcome or societal benefit?"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+
+                <div class="wizard-footer">
+                    <button type="button" id="btn-prev" class="action-btn secondary-btn" disabled>Back</button>
+                    <div class="spacer"></div>
+                    <button type="button" id="btn-next" class="action-btn primary-btn">Next</button>
+                    <button type="button" id="btn-submit" class="action-btn glow-btn hidden">Generate Proposal</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Loading State -->
+        <section id="view-loading" class="view">
+            <div class="loading-container glass-card">
+                <div class="ai-loader">
+                    <div class="pulse-ring"></div>
+                    <div class="pulse-core">🧠</div>
+                </div>
+                <h3>Generating Your Proposal</h3>
+                <p id="loading-status">Analyzing requirements against agency priorities...</p>
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results View -->
+        <section id="view-result" class="view fade-in">
+            <div class="result-header">
+                <h2>Generated Proposal</h2>
+                <div class="result-actions">
+                    <button id="btn-copy" class="action-btn secondary-btn">📋 Copy All</button>
+                    <button id="btn-export" class="action-btn primary-btn">⬇️ Export TXT</button>
+                </div>
+            </div>
+
+            <div class="result-grid">
+                <!-- Proposal Document -->
+                <div class="proposal-doc glass-card" id="proposal-content">
+                    <!-- Populated by JS -->
+                </div>
+
+                <!-- Analysis Sidebar -->
+                <div class="analysis-sidebar">
+                    <div class="glass-card sidebar-card agency-info-card">
+                        <div id="result-agency-header" class="agency-header">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <div class="glass-card sidebar-card">
+                        <h3>Alignment Score</h3>
+                        <div class="score-container">
+                            <svg class="score-circle" viewBox="0 0 36 36">
+                                <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                <path id="score-path" class="circle-path" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                            </svg>
+                            <div class="score-text" id="result-score">0</div>
+                        </div>
+                        
+                        <div class="tips-container">
+                            <h4>Alignment Tips</h4>
+                            <ul id="result-tips" class="tips-list">
+                                <!-- Populated by JS -->
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast">
+        <span id="toast-msg">Message</span>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
